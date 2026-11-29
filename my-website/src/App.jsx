@@ -15,6 +15,7 @@ import MockTests from './pages/MockTests';
 import Legal from './pages/Legal';
 import Testimonials from './pages/Testimonials';
 import Zoology from './pages/Zoology';
+import Satavahana from './pages/Satavahana';
 
 const SUBJECTS = [
   { name: 'Indian History', icon: '🏛️' },
@@ -374,6 +375,10 @@ if (window.location.pathname === '/dashboard') {
   // 12. Zoology
     if (window.location.pathname === '/zoology') {
     return <Zoology />;
+  }
+    // Satavahana Route
+  if (window.location.pathname === '/satavahana') {
+    return <Satavahana />;
   }
   // Otherwise, show the Homepage
   return (
