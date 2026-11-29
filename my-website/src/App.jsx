@@ -16,6 +16,7 @@ import Legal from './pages/Legal';
 import Testimonials from './pages/Testimonials';
 import Zoology from './pages/Zoology';
 import Satavahana from './pages/Satavahana';
+import DailyMCQ from './pages/DailyMCQ';
 
 const SUBJECTS = [
   { name: 'Indian History', icon: '🏛️' },
@@ -500,7 +501,7 @@ if (window.location.pathname === '/dashboard') {
           </div>
         </div>
       </section>
-
+<DailyMCQ />
       {/* Subjects Section */}
       <section id="subjects" className="max-w-6xl mx-auto px-4 py-20">
         <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-3 text-gray-900">
