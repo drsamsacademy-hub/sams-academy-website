@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { HelpCircle, CheckCircle, XCircle } from 'lucide-react';
+import { HelpCircle, CheckCircle, XCircle, Info } from 'lucide-react';
 
 export default function DailyMCQ() {
   const [mcq, setMcq] = useState(null);
@@ -11,14 +11,14 @@ export default function DailyMCQ() {
     fetch('https://sams-academy-plus.onrender.com/api/posts')
       .then(res => res.json())
       .then(data => {
-        // Find the latest post with category "Daily MCQ"
         const dailyPosts = data.filter(post => post.category === 'Daily MCQ');
         if (dailyPosts.length > 0) {
-          // Sort to get the newest one
           const latest = dailyPosts.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
           
-          // Parse the question (format: Question text \n A) opt \n B) opt... \n Answer: X)
-          const lines = latest.content.split('\n').map(l => l.trim()).filter(l => l !== '');
+          // Split the content into the question block and the explanation block
+          const [questionBlock, explanationBlock] = latest.content.split('---');
+          
+          const lines = questionBlock.split('\n').map(l => l.trim()).filter(l => l !== '');
           const answerLine = lines[lines.length - 1];
           const correctAnswer = answerLine.replace(/Answer:/i, '').trim().toUpperCase();
           const options = lines.filter(l => /^[A-D][\.\)]/.test(l.toUpperCase()));
@@ -28,7 +28,8 @@ export default function DailyMCQ() {
             title: latest.title, 
             question: questionText, 
             options, 
-            correctAnswer 
+            correctAnswer,
+            explanation: explanationBlock ? explanationBlock.trim() : null
           });
         }
         setLoading(false);
@@ -39,13 +40,12 @@ export default function DailyMCQ() {
       });
   }, []);
 
-  if (loading || !mcq) return null; // Don't show anything if loading or no MCQ today
+  if (loading || !mcq) return null;
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-8">
       <div className="bg-gradient-to-br from-brand-50 to-white p-6 md:p-8 rounded-3xl shadow-lg border border-brand-100 relative overflow-hidden">
         
-        {/* Decorative background circle */}
         <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-100 rounded-full opacity-50 blur-2xl"></div>
 
         <div className="flex items-center gap-3 mb-4 relative z-10">
@@ -102,9 +102,22 @@ export default function DailyMCQ() {
             Check Answer
           </button>
         ) : (
-          <p className="mt-6 text-sm font-medium text-gray-500 text-center md:text-left">
-            {selected === mcq.correctAnswer ? "🎉 Correct! Great job." : `❌ Incorrect. The right answer is ${mcq.correctAnswer}.`}
-          </p>
+          <div className="mt-6">
+            <p className="text-sm font-medium text-gray-600 mb-3">
+              {selected === mcq.correctAnswer ? "🎉 Correct! Great job." : `❌ Incorrect. The right answer is ${mcq.correctAnswer}.`}
+            </p>
+            
+            {/* Show explanation if it exists */}
+            {mcq.explanation && (
+              <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-start gap-3">
+                <Info className="text-blue-600 mt-0.5 flex-shrink-0" size={20} />
+                <div>
+                  <h4 className="font-semibold text-blue-900 mb-1">Explanation</h4>
+                  <p className="text-blue-800 text-sm leading-relaxed whitespace-pre-wrap">{mcq.explanation}</p>
+                </div>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </section>
