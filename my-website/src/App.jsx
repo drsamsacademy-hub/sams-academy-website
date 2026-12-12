@@ -17,6 +17,7 @@ import Testimonials from './pages/Testimonials';
 import Zoology from './pages/Zoology';
 import Satavahana from './pages/Satavahana';
 import DailyMCQ from './pages/DailyMCQ';
+import Flipbook from './pages/Flipbook';
 
 const SUBJECTS = [
   { name: 'Indian History', icon: '🏛️' },
@@ -380,6 +381,10 @@ if (window.location.pathname === '/dashboard') {
     // Satavahana Route
   if (window.location.pathname === '/satavahana') {
     return <Satavahana />;
+  }
+    // Flipbook Route
+  if (window.location.pathname === '/flipbook') {
+    return <Flipbook />;
   }
   // Otherwise, show the Homepage
   return (
