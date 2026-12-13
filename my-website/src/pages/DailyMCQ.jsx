@@ -15,13 +15,24 @@ export default function DailyMCQ() {
         if (dailyPosts.length > 0) {
           const latest = dailyPosts.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
           
-          // Split the content into the question block and the explanation block
-          const [questionBlock, explanationBlock] = latest.content.split('---');
+          const lines = latest.content.split('\n').map(l => l.trim()).filter(l => l !== '');
           
-          const lines = questionBlock.split('\n').map(l => l.trim()).filter(l => l !== '');
-          const answerLine = lines[lines.length - 1];
+          // Find the Answer line
+          const answerLineIndex = lines.findIndex(l => /^Answer:/i.test(l));
+          const answerLine = lines[answerLineIndex] || '';
           const correctAnswer = answerLine.replace(/Answer:/i, '').trim().toUpperCase();
+          
+          // Find the Explanation block (everything after "Explanation:")
+          let explanationText = '';
+          const explanationIndex = lines.findIndex(l => /^Explanation/i.test(l));
+          if (explanationIndex !== -1) {
+            explanationText = lines.slice(explanationIndex).join('\n').replace(/^Explanation[^:]*:/i, '').trim();
+          }
+
+          // Extract options
           const options = lines.filter(l => /^[A-D][\.\)]/.test(l.toUpperCase()));
+          
+          // The question text is the first line
           const questionText = lines[0];
 
           setMcq({ 
@@ -29,7 +40,7 @@ export default function DailyMCQ() {
             question: questionText, 
             options, 
             correctAnswer,
-            explanation: explanationBlock ? explanationBlock.trim() : null
+            explanation: explanationText
           });
         }
         setLoading(false);
@@ -57,7 +68,7 @@ export default function DailyMCQ() {
           </h2>
         </div>
 
-        <p className="text-lg font-medium text-gray-800 mb-6 relative z-10">{mcq.question}</p>
+        <p className="text-lg font-medium text-gray-800 mb-6 relative z-10 whitespace-pre-wrap">{mcq.question}</p>
 
         <div className="space-y-3 relative z-10">
           {mcq.options.map((opt, index) => {
@@ -84,10 +95,10 @@ export default function DailyMCQ() {
               >
                 <div className="flex items-center gap-3">
                   <span className="font-bold font-mono">{letter})</span>
-                  <span className="font-medium">{text}</span>
+                  <span className="font-medium whitespace-pre-wrap">{text}</span>
                 </div>
-                {submitted && isCorrect && <CheckCircle size={20} className="text-green-600" />}
-                {submitted && isSelected && !isCorrect && <XCircle size={20} className="text-red-600" />}
+                {submitted && isCorrect && <CheckCircle size={20} className="text-green-600 flex-shrink-0" />}
+                {submitted && isSelected && !isCorrect && <XCircle size={20} className="text-red-600 flex-shrink-0" />}
               </button>
             );
           })}
@@ -102,18 +113,18 @@ export default function DailyMCQ() {
             Check Answer
           </button>
         ) : (
-          <div className="mt-6">
-            <p className="text-sm font-medium text-gray-600 mb-3">
+          <div className="mt-6 space-y-4">
+            <p className="text-sm font-medium text-gray-500 text-center md:text-left">
               {selected === mcq.correctAnswer ? "🎉 Correct! Great job." : `❌ Incorrect. The right answer is ${mcq.correctAnswer}.`}
             </p>
             
-            {/* Show explanation if it exists */}
+            {/* Display Explanation if available */}
             {mcq.explanation && (
-              <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-start gap-3">
-                <Info className="text-blue-600 mt-0.5 flex-shrink-0" size={20} />
+              <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl flex gap-3">
+                <Info className="text-blue-500 flex-shrink-0 mt-1" size={20} />
                 <div>
-                  <h4 className="font-semibold text-blue-900 mb-1">Explanation</h4>
-                  <p className="text-blue-800 text-sm leading-relaxed whitespace-pre-wrap">{mcq.explanation}</p>
+                  <h4 className="font-bold text-blue-800 text-sm mb-1">Explanation</h4>
+                  <p className="text-blue-900 text-sm whitespace-pre-wrap leading-relaxed">{mcq.explanation}</p>
                 </div>
               </div>
             )}
