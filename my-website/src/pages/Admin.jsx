@@ -141,6 +141,7 @@ export default function Admin() {
           <select value={adminCategory} onChange={(e) => setAdminCategory(e.target.value)} className="p-2 border rounded-lg bg-white">
             <option value="All">All Categories</option>
             <option>Indian History</option><option>Current Affairs</option><option>Mock Test</option>
+            <option>Today's Special</option>
           </select>
         </div>
         

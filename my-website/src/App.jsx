@@ -18,6 +18,8 @@ import Zoology from './pages/Zoology';
 import Satavahana from './pages/Satavahana';
 import DailyMCQ from './pages/DailyMCQ';
 import Flipbook from './pages/Flipbook';
+import Special from './pages/Special';
+import SpecialRibbon from './pages/SpecialRibbon';
 
 const SUBJECTS = [
   { name: 'Indian History', icon: '🏛️' },
@@ -386,6 +388,10 @@ if (window.location.pathname === '/dashboard') {
   if (window.location.pathname === '/flipbook') {
     return <Flipbook />;
   }
+    // Today's Special Route
+  if (window.location.pathname === '/special') {
+    return <Special />;
+  }
   // Otherwise, show the Homepage
   return (
     <div className="min-h-screen">
@@ -487,7 +493,9 @@ if (window.location.pathname === '/dashboard') {
               Search
             </button>
           </motion.form>
-
+          <div className="mt-6"></div>
+<SpecialRibbon />
+</div>
           <div className="mt-8 flex gap-4 justify-center flex-wrap">
             <a href="/materials"
               className="px-8 py-3 bg-brand-600 text-white rounded-full font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30">
