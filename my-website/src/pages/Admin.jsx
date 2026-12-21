@@ -29,11 +29,14 @@ export default function Admin() {
       .catch(err => console.error(err));
   }, [message]);
 
-  const handleSubmit = async (e) => {
+    const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage('Publishing...');
 
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 60000);
+
       const formDataToSend = new FormData();
       formDataToSend.append('title', formData.title);
       formDataToSend.append('category', formData.category);
@@ -44,43 +47,49 @@ export default function Admin() {
 
       const response = await fetch('https://sams-academy-plus.onrender.com/api/posts', {
         method: 'POST',
-        body: formDataToSend
+        body: formDataToSend,
+        signal: controller.signal
       });
+
+      clearTimeout(timeoutId);
+      const data = await response.json();
 
       if (response.ok) {
-  setMessage('✅ Material published successfully!');
-  setFormData({ ...formData, title: '', content: '', link_url: '', file_url: '' });
+        setMessage('✅ Material published successfully!');
+        setFormData({ ...formData, title: '', content: '', link_url: '', file_url: '' });
 
-  // Send email notification if checkbox checked
-  if (sendNotify) {
-    try {
-      const notifyRes = await fetch('https://sams-academy-plus.onrender.com/api/notify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: formData.title,
-          category: formData.category,
-          password: formData.password
-        })
-      });
-      const notifyData = await notifyRes.json();
-      if (notifyData.success) {
-        setMessage(`✅ Published & notified ${notifyData.sent} students!`);
-      }
-    } catch (err) {
-      console.error('Notify failed', err);
-    }
-  }
-  setSendNotify(false);
-}
+        // Send email notification if checkbox checked
+        if (sendNotify) {
+          try {
+            const notifyRes = await fetch('https://sams-academy-plus.onrender.com/api/notify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                title: formData.title,
+                category: formData.category,
+                password: formData.password
+              })
+            });
+            const notifyData = await notifyRes.json();
+            if (notifyData.success) {
+              setMessage(`✅ Published & notified ${notifyData.sent} students!`);
+            }
+          } catch (err) {
+            console.error('Notify failed', err);
+          }
+        }
+        setSendNotify(false);
       } else {
-        setMessage('❌ Error publishing material');
+        setMessage('❌ Error: ' + data.error);
       }
     } catch (err) {
-      setMessage('❌ Could not connect to the server.');
+      if (err.name === 'AbortError') {
+        setMessage('❌ Server took too long to wake up. Please try again.');
+      } else {
+        setMessage('❌ Could not connect to the server.');
+      }
     }
   };
-
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this post?")) return;
     try {
