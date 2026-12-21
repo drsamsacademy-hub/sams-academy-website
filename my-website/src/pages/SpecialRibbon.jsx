@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Bookmark, ArrowRight } from 'lucide-react';
+import { Bookmark, ArrowRight, Sparkles } from 'lucide-react';
 
 export default function SpecialRibbon() {
   const [title, setTitle] = useState(null);
@@ -20,14 +20,37 @@ export default function SpecialRibbon() {
   if (!title) return null;
 
   return (
-    <div className="flex justify-center mt-6">
+    <div className="flex justify-center mt-8">
       <a
         href="/special"
-        className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-5 py-2.5 rounded-full text-sm font-medium hover:bg-amber-100 transition shadow-sm"
+        className="group relative inline-flex items-center gap-3 px-6 py-3 rounded-full overflow-hidden
+                   bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500
+                   text-white font-semibold shadow-xl shadow-amber-500/30
+                   hover:shadow-2xl hover:shadow-amber-500/50
+                   hover:-translate-y-0.5 transition-all duration-300
+                   ring-2 ring-amber-300/50 hover:ring-4 hover:ring-amber-300/70"
       >
-        <Bookmark size={16} />
-        <span><strong>Today's Special:</strong> {title}</span>
-        <ArrowRight size={16} />
+        {/* Shimmer overlay */}
+        <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full
+                         bg-gradient-to-r from-transparent via-white/30 to-transparent
+                         transition-transform duration-1000 ease-out" />
+
+        {/* Badge */}
+        <span className="relative flex items-center gap-1.5 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+          <Sparkles size={14} className="animate-pulse" />
+          Today's Special
+        </span>
+
+        {/* Title */}
+        <span className="relative max-w-[280px] md:max-w-md truncate text-sm md:text-base">
+          {title}
+        </span>
+
+        {/* Arrow */}
+        <ArrowRight
+          size={18}
+          className="relative transition-transform duration-300 group-hover:translate-x-1"
+        />
       </a>
     </div>
   );
