@@ -135,7 +135,9 @@ app.post('/api/notify', async (req, res) => {
   try {
     const result = await db.execute('SELECT email, name FROM students');
     const students = result.rows;
-
+const validStudents = students.filter(s => 
+  s.email && s.email.includes('@') && s.email.trim() === s.email
+);
     if (students.length === 0) {
       return res.json({ success: true, sent: 0, message: 'No students to notify' });
     }
