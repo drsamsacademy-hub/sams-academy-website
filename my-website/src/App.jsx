@@ -21,6 +21,8 @@ import Flipbook from './pages/Flipbook';
 import Special from './pages/Special';
 import SpecialRibbon from './pages/SpecialRibbon';
 import AnnouncementPopup from './pages/AnnouncementPopup';
+import EssayQuestion from './pages/EssayQuestion';
+import EssayFullPage from './pages/EssayFullPage';
 
 const SUBJECTS = [
   { name: 'Indian History', icon: '🏛️' },
@@ -393,6 +395,9 @@ if (window.location.pathname === '/dashboard') {
   if (window.location.pathname === '/special') {
     return <Special />;
   }
+  if (window.location.pathname === '/essay') {
+  return <EssayFullPage />;
+}
   // Otherwise, show the Homepage
   return (
     <div className="min-h-screen">
@@ -516,6 +521,7 @@ if (window.location.pathname === '/dashboard') {
         </div>
       </section>
 <DailyMCQ />
+<EssayQuestion />
       {/* Subjects Section */}
       <section id="subjects" className="max-w-6xl mx-auto px-4 py-20">
         <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-3 text-gray-900">
@@ -588,7 +594,7 @@ if (window.location.pathname === '/dashboard') {
           <p>© {new Date().getFullYear()} Dr. SAMS Academy · Built for aspirants 💪</p>
           <p className="mt-2 md:mt-0">Made with ❤️ for the aspirants of Andhra Pradesh</p>
         </div>
-      </footer>
+              </footer>
     </div>
   );
 }
