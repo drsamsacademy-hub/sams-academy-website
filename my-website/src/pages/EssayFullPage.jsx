@@ -4,6 +4,8 @@ import { parseEssay } from '../utils/parseEssay';
 
 export default function EssayFullPage() {
   const [essay, setEssay] = useState(null);
+  const [hasBoth, setHasBoth] = useState(false);
+  const [lang, setLang] = useState('en');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -12,12 +14,32 @@ export default function EssayFullPage() {
     fetch('https://sams-academy-plus.onrender.com/api/posts')
       .then(res => res.json())
       .then(data => {
-        const essays = data.filter(p => p.category === 'Essay Question');
-        if (essays.length === 0) return;
-        const target = id
-          ? essays.find(p => String(p.id) === id)
-          : essays.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
-        if (target) setEssay({ ...target, sections: parseEssay(target.content) });
+        const enList = data.filter(p => p.category === 'Essay Question');
+        const teList = data.filter(p => p.category === 'Essay Question (Telugu)');
+
+        if (id) {
+          // If a specific id is requested, find it in either list
+          const foundEn = enList.find(p => String(p.id) === id);
+          const foundTe = teList.find(p => String(p.id) === id);
+          const target = foundEn || foundTe;
+          if (target) {
+            setEssay({ ...target, sections: parseEssay(target.content) });
+            setLang(foundEn ? 'en' : 'te');
+          }
+          return;
+        }
+
+        // No id — show latest English (or Telugu if English missing)
+        if (enList.length > 0) {
+          const latest = enList.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+          setEssay({ ...latest, sections: parseEssay(latest.content) });
+          setLang('en');
+        } else if (teList.length > 0) {
+          const latest = teList.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+          setEssay({ ...latest, sections: parseEssay(latest.content) });
+          setLang('te');
+        }
+        setHasBoth(enList.length > 0 && teList.length > 0);
       })
       .catch(err => console.error(err));
   }, []);
