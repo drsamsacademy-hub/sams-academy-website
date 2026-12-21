@@ -14,6 +14,7 @@ export default function Admin() {
   const [allResults, setAllResults] = useState([]);
   const [adminSearch, setAdminSearch] = useState('');
   const [adminCategory, setAdminCategory] = useState('All');
+  const [sendNotify, setSendNotify] = useState(false);
 
   // Fetch Data
   useEffect(() => {
@@ -47,8 +48,31 @@ export default function Admin() {
       });
 
       if (response.ok) {
-        setMessage('✅ Material published successfully!');
-        setFormData({ ...formData, title: '', content: '', link_url: '', file_url: '' }); 
+  setMessage('✅ Material published successfully!');
+  setFormData({ ...formData, title: '', content: '', link_url: '', file_url: '' });
+
+  // Send email notification if checkbox checked
+  if (sendNotify) {
+    try {
+      const notifyRes = await fetch('https://sams-academy-plus.onrender.com/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: formData.title,
+          category: formData.category,
+          password: formData.password
+        })
+      });
+      const notifyData = await notifyRes.json();
+      if (notifyData.success) {
+        setMessage(`✅ Published & notified ${notifyData.sent} students!`);
+      }
+    } catch (err) {
+      console.error('Notify failed', err);
+    }
+  }
+  setSendNotify(false);
+}
       } else {
         setMessage('❌ Error publishing material');
       }
@@ -97,6 +121,18 @@ export default function Admin() {
             <input type="url" value={formData.link_url} onChange={(e) => setFormData({...formData, link_url: e.target.value})} className="p-3 border rounded-lg w-full" placeholder="Link (Optional)" />
             <input type="file" onChange={(e) => setFormData({...formData, file_url: e.target.files[0]})} className="p-2 border rounded-lg w-full bg-gray-50 text-sm" />
           </div>
+          <div className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg border border-blue-100">
+  <input
+    type="checkbox"
+    id="notify"
+    checked={sendNotify}
+    onChange={(e) => setSendNotify(e.target.checked)}
+    className="w-4 h-4 accent-brand-600"
+  />
+  <label htmlFor="notify" className="text-sm font-medium text-blue-800">
+    📧 Send email notification to all students
+  </label>
+</div>
           <button type="submit" className="w-full bg-brand-600 text-white font-bold py-3 rounded-lg hover:bg-brand-700">Publish Material</button>
           {message && <p className="text-center font-medium mt-4 text-brand-600">{message}</p>}
         </form>

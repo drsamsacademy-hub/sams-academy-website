@@ -41,7 +41,7 @@ function StudentDashboard() {
   const { user, isLoaded } = useUser();
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
-
+ 
   useEffect(() => {
     if (!isLoaded) return;
 
@@ -245,6 +245,19 @@ function StudentDashboard() {
 }
 export default function App() {
   const { user } = useUser();
+    // Sync logged-in student to backend (for email notifications)
+  useEffect(() => {
+    if (user && user.primaryEmailAddress?.emailAddress) {
+      fetch('https://sams-academy-plus.onrender.com/api/students/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: user.primaryEmailAddress.emailAddress,
+          name: user.firstName || null
+        })
+      }).catch(err => console.error('Student sync failed', err));
+    }
+  }, [user]);
   const [homeSearch, setHomeSearch] = useState('');
 
   const handleSearch = (e) => {
