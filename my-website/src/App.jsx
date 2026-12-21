@@ -495,7 +495,6 @@ if (window.location.pathname === '/dashboard') {
           </motion.form>
           <div className="mt-6"></div>
 <SpecialRibbon />
-</div>
           <div className="mt-8 flex gap-4 justify-center flex-wrap">
             <a href="/materials"
               className="px-8 py-3 bg-brand-600 text-white rounded-full font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30">
