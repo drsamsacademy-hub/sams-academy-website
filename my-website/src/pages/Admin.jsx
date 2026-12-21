@@ -143,6 +143,7 @@ export default function Admin() {
             <option>Indian History</option><option>Current Affairs</option><option>Mock Test</option>
             <option>Today's Special</option>
             <option>Today's Special</option>
+            <option>Announcement</option>
           </select>
         </div>
         

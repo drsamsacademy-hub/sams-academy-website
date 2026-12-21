@@ -20,6 +20,7 @@ import DailyMCQ from './pages/DailyMCQ';
 import Flipbook from './pages/Flipbook';
 import Special from './pages/Special';
 import SpecialRibbon from './pages/SpecialRibbon';
+import AnnouncementPopup from './pages/AnnouncementPopup';
 
 const SUBJECTS = [
   { name: 'Indian History', icon: '🏛️' },
@@ -493,8 +494,9 @@ if (window.location.pathname === '/dashboard') {
               Search
             </button>
           </motion.form>
-          <div className="mt-6"></div>
-<SpecialRibbon />
+          <div className="mt-6">
+            <SpecialRibbon />
+          </div>
           <div className="mt-8 flex gap-4 justify-center flex-wrap">
             <a href="/materials"
               className="px-8 py-3 bg-brand-600 text-white rounded-full font-semibold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30">
