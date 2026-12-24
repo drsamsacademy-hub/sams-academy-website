@@ -427,7 +427,9 @@ if (window.location.pathname === '/dashboard') {
             Check details
           </a>
           &nbsp;&nbsp;|&nbsp;&nbsp; 
-          🎓 CSIR NET Life Sciences new batch starting soon!
+          🎓 APPSC New Notifications Released! <a href="https://portal-psc.ap.gov.in/HomePages/RecruitmentNotifications" target="_blank" rel="noopener noreferrer" className="underline text-yellow-300 ml-2 hover:text-yellow-100">
+    Check here →
+  </a>
         </marquee>
       </div>
                  {/* Navbar */}
