@@ -417,10 +417,10 @@ if (window.location.pathname === '/dashboard') {
             {/* Scrolling Notification Bar */}
       <div className="bg-brand-700 text-white text-sm py-2 overflow-hidden relative z-50">
         <marquee scrollamount="5" className="font-medium">
-          🔔 <strong>Latest Update:</strong> APPSC Group 2 Notification Released! 
-          <a href="https://psc.ap.gov.in" target="_blank" rel="noopener noreferrer" className="underline text-yellow-300 ml-2 hover:text-yellow-100">
-            Click here to apply
-          </a> 
+          🔔 <strong>Latest Update:</strong> CUET PG 2027 Notification Released! 
+          <a href="https://nta.gov.in/exams/cuet-pg/" target="_blank" rel="noopener noreferrer" className="underline text-yellow-300 ml-2 hover:text-yellow-100">
+    Apply Now →
+  </a>
           &nbsp;&nbsp;|&nbsp;&nbsp; 
           📢 UPSC Prelims 2026 dates announced. 
           <a href="https://upsc.gov.in" target="_blank" rel="noopener noreferrer" className="underline text-yellow-300 ml-2 hover:text-yellow-100">
